@@ -74,6 +74,14 @@ verse="Mark 10:45"
 %}
 </div>
 
+I found a counterpart in Enoch saying that sinners don't receive the ransom:
+{: .update}
+
+{% include verse.html
+text="And now, know ye that ye are prepared for the day of destruction: wherefore **do not hope to live, ye sinners**, but ye shall depart and die; for **ye know no ransom**; for ye are prepared for the day of the great judgement, for the day of tribulation and great shame for your spirits. […] Woe to you who set at nought the words of the righteous; for **ye shall have no hope of life**."
+verse="Enoch 98:10,14"
+%}
+
 ## The Lamb
 
 {% capture lamb %}
