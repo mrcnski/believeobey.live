@@ -20,7 +20,7 @@ url: "https://believeobey.live" # the base hostname & protocol for your site, e.
 short_url: "believeobey.live"
 github_username: "mrcnski"
 category_dir: category
-copyright_year: 2025
+copyright_year: 2026
 
 repository: "mrcnski/believeobey.live"
 updates: https://github.com/mrcnski/believeobey.live/commits/master/
