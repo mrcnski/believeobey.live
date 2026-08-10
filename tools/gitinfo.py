@@ -41,6 +41,7 @@ DEP_MAP = [
 # update history (or bump every Last Updated to the migration date).
 SKIP_COMMITS = {
     "b3bf861d2a0ba87ba4c8d3a99bd42a3d410eebb1",  # Site: port to Hugo
+    "18a720d9488bdd5632a27e505f936699c03136e4",  # Site: promote Hugo tree to root
 }
 
 _history_cache = {}
