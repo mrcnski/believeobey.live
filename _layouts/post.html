@@ -15,6 +15,10 @@ layout: default
     </div>
     {% assign commits = page | commit_count_with_deps %}
     {% if commits > 1 %}{% include last-updated.html %}{% endif %}
+
+    {% if page.description %}
+    <p class="post-description" itemprop="description">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <div class="post-content" itemprop="articleBody">

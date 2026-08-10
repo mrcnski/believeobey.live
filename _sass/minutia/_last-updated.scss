@@ -1,20 +1,14 @@
 /* "Last Updated": an inline, collapsible commit history shown under the post
-   meta. It uses the shared disclosure mechanism (_disclosure.scss +
-   disclosure.html) but is styled independently of the Table of Contents — full
-   width, small, link-blue, with no disclosure arrow (the blue text
-   signals it's clickable). */
+   meta. */
 
 .last-updated {
     margin-top: 0;
-    margin-bottom: calc(3 * $spacing-unit / 4);
+    margin-bottom: calc(2 * $spacing-unit / 4);
     padding-left: $post-meta-padding;
 
     .disclosure-label {
         cursor: pointer;
 
-        /* block (not inline): keeps the space before the date, and makes the
-           label's measured height equal the space it occupies, so the
-           open/close animation lands without an end snap. */
         display: block;
         width: fit-content;
 
@@ -32,10 +26,9 @@
     .disclosure-panel {
         padding-top: 4px;
 
-        /* Cap the height for long histories. This is the element the disclosure
-           JS measures, so the animation's end height reflects the cap.
-           overflow-y: auto avoids a scrollbar being reserved when content fits. */
+        // Cap the height for long histories. This is the element the JS measures.
         max-height: 16em;
+        // Avoid a scrollbar being reserved when content fits.
         overflow-y: auto;
 
         ul.commit-history {
@@ -50,7 +43,7 @@
             li {
                 margin-bottom: 2px;
 
-                /* Vertically center the caret on the line. */
+                // Vertically center the caret on the line.
                 &::before {
                     top: 50%;
                     line-height: 1;
