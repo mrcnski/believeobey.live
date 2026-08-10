@@ -1,5 +1,6 @@
 ---
 title: "The Burden of YHWH vs. False Religion"
+description: "His commandments are not burdensome, but the traditions of men are. What YHWH actually asks of us and the distortions of false religion."
 categories: torah
 toc: true
 hidden: false

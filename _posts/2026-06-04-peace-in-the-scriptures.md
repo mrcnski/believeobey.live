@@ -1,5 +1,6 @@
 ---
 title: "Peace in the Scriptures"
+description: "What does Scripture say about peace? Find out about rest for the soul, a believer's quietness and confidence, peace and the Law, and whether there is peace for the lawless."
 categories: topic
 toc: true
 hidden: false

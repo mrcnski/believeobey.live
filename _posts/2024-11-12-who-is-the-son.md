@@ -1,5 +1,6 @@
 ---
 title: "Who is the Son?"
+description: "A study on who the Son is, the Name He carries, the Angel of YHWH, and other deep matters."
 categories: Yeshua
 toc: true
 hidden: false

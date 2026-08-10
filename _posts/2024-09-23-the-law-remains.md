@@ -1,5 +1,6 @@
 ---
 title: "The Law Remains"
+description: "Was the Law of God replaced or done away with? This is what Scripture actually says about Torah and whether it still applies."
 categories: torah
 toc: true
 image: the-law-remains-1.jpeg

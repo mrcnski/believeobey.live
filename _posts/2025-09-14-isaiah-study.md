@@ -1,5 +1,6 @@
 ---
 title: "Isaiah Study"
+description: "Various notes on Isaiah and the passages that echo it."
 toc: true
 hidden: true
 ---

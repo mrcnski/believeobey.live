@@ -81,9 +81,16 @@ module Jekyll
         # Set the title for this page.
         title_prefix             = site.config['category_title_prefix'] || 'Category: '
         self.data['title']       = "#{title_prefix}#{category}"
-        # Set the meta-description for this page.
-        meta_description_prefix  = site.config['category_meta_description_prefix'] || 'Category: '
-        self.data['description'] = "#{meta_description_prefix}#{category}"
+        # Set the meta-description for this page. Prefer the hand-written blurb
+        # from `category_descriptions` in _config.yml. Fall back to the prefix.
+        entry                    = (site.config['category_descriptions'] || []).find { |c| c['name'] == category }
+        custom_description       = entry && entry['description'].to_s.strip
+        if custom_description && !custom_description.empty?
+          self.data['description'] = custom_description
+        else
+          meta_description_prefix  = site.config['category_meta_description_prefix'] || 'Category: '
+          self.data['description'] = "#{meta_description_prefix}#{category}"
+        end
       else
         @perform_render = false
       end

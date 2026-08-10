@@ -1,5 +1,6 @@
 ---
 title: "Enoch's Animal Prophecy!"
+description: "The final portion of Enoch's animal prophecy, in Enoch 90, tested line by line against Scripture."
 categories: prophecy apocrypha
 toc: false
 hidden: false

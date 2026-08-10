@@ -1,5 +1,6 @@
 ---
 title: "Should Christians Keep the Feasts?"
+description: "Whether the feasts of YHWH are to be kept, how to keep them, and the hard question of what to do when they fail."
 categories: torah
 toc: true
 hidden: false

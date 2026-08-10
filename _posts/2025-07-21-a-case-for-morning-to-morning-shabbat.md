@@ -1,5 +1,6 @@
 ---
 title: "A Case For Morning To Morning Shabbat"
+description: "What is a day according to Scripture? The case that the Sabbath runs morning to morning, based on plain Scripture rather than human assumptions and traditions."
 categories: torah
 toc: true
 more: true

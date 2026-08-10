@@ -4,6 +4,7 @@
 # See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 layout: home
 title: "Home"
+description: "My personal Bible studies, letting Scripture speak for itself with a minimum of private interpretation."
 ---
 
 # Home
@@ -31,11 +32,11 @@ title: "Home"
 ## Studies
 
 <div class="card-grid">
-{% for page in site.posts %}
-{% unless page.hidden or page.more %}
-{% include post-info.html description=1 %}
-{% endunless %}
-{% endfor %}
+    {% for page in site.posts %}
+    {% unless page.hidden or page.more %}
+    {% include post-info.html %}
+    {% endunless %}
+    {% endfor %}
 </div>
 
 <br>

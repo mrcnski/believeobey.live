@@ -1,5 +1,6 @@
 ---
 title: "Evidence that Enoch is Scripture"
+description: "Direct quotes in the canon, references in Scripture, and miscellaneous evidences that all consistently point to Enoch being Scripture."
 categories: apocrypha canon
 toc: true
 hidden: false

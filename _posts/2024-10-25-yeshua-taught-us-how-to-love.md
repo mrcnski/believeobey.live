@@ -1,5 +1,6 @@
 ---
 title: "Yeshua Taught Us How To Love"
+description: "Yeshua's ministry hangs on two commandments. What He taught about loving our neighbor and loving God, gathered in one place and examined through Scripture."
 categories: Yeshua torah
 toc: true
 image: yeshua-taught-us-how-to-love/1.jpeg

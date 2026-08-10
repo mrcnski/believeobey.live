@@ -1,5 +1,6 @@
 ---
 title: "Speculation: Terre de Iesso"
+description: "A speculative study: could the Terre de Iesso of the old maps be the northern Mount Zion, and contain the camp of the saints?"
 categories: apocrypha
 toc: true
 more: true

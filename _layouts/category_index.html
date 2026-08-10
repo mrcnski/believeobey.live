@@ -9,7 +9,9 @@ layout: page
 <div class="card-grid">
 {% for page in site.categories[page.category] %}
 {% unless page.hidden %}
-{% include post-info.html description=1 %}
+{% comment %} Posts now set `description` for the meta tag; pass description=1 to
+also show it on the card. {% endcomment %}
+{% include post-info.html %}
 {% endunless %}
 {% endfor %}
 </div>

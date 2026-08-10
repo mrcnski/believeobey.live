@@ -1,5 +1,6 @@
 ---
 title: "Why Did Messiah Die?"
+description: "Let's set aside the theologies we were taught, and see what Scripture itself gives as the reasons Messiah had to die."
 categories: Yeshua prophecy
 toc: false
 hidden: false

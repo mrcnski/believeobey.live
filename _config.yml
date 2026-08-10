@@ -71,11 +71,12 @@ defaults:
     values:
       layout: "post"
 
+# Used for the meta description on each category page.
 category_descriptions:
-  - { name: "apocrypha", description: "" }
-  - { name: "canon", description: "" }
-  - { name: "language", description: "" }
-  - { name: "prophecy", description: "" }
-  - { name: "torah", description: "" }
-  - { name: "topic", description: "" }
-  - { name: "Yeshua", description: "" }
+  - { name: "apocrypha", description: "Studies on books outside the traditional canon, tested against Scripture." }
+  - { name: "canon", description: "Which books belong in Scripture, with thorough and honest testing." }
+  - { name: "language", description: "Investigating the original languages of Scripture, and what got lost in translation." }
+  - { name: "prophecy", description: "Examining the prophecies in Scripture and what they can tell us about our place in history." }
+  - { name: "torah", description: "Studies on the Law of Moses and its various aspects such as the feasts and the Sabbath" }
+  - { name: "topic", description: "Studies that trace a single theme through Scripture." }
+  - { name: "Yeshua", description: "Studies on Messiah: who He is, His life, and His teachings." }

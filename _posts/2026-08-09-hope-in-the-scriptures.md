@@ -1,5 +1,6 @@
 ---
 title: "Hope in the Scriptures"
+description: "What the Scriptures say about hope. Find out about the hope of Israel, hoping through waiting, and hope beyond the grave."
 categories: topic
 toc: true
 hidden: false

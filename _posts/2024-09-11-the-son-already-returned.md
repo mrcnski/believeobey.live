@@ -1,5 +1,6 @@
 ---
 title: "The Son Already Returned"
+description: "Yeshua said that some standing there would not taste death before they saw Him come. A look at whether He meant what He said: did the Son already return?"
 categories: Yeshua prophecy
 more: true
 image: the-son-already-returned/1.jpeg

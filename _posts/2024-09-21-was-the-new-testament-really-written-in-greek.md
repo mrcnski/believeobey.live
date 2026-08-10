@@ -1,5 +1,6 @@
 ---
 title: "Was the New Testament Really Written in Greek?"
+description: "Brief evidence that the New Testament was first written in Hebrew or Aramaic rather than Greek, with short counter-arguments on both sides."
 categories: language
 toc: true
 more: true

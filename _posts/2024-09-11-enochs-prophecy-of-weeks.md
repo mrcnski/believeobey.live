@@ -1,5 +1,6 @@
 ---
 title: "Enoch's Prophecy Of Weeks!"
+description: "Enoch's Prophecy of Weeks laid out against different Bible timelines, to see whether it fits any chronology."
 categories: prophecy apocrypha
 more: true
 image: enochs-prophecy-of-weeks/1.png

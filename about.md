@@ -1,6 +1,7 @@
 ---
 layout: post
 title: About
+description: "Information about this site. Find out about my approach, where the name comes from, and other miscellaneous information."
 date: 11-09-2024
 ---
 
