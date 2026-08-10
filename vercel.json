@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "make hugo-build",
-  "outputDirectory": "hugo/public",
+  "buildCommand": "make build",
+  "outputDirectory": "public",
   "installCommand": ""
 }

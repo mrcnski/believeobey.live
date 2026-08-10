@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate hugo/data/gitinfo.json — the Hugo replacement for the Jekyll
+"""Generate data/gitinfo.json — the Hugo replacement for the Jekyll
 last_modified_at plugin.
 
 For every content file it merges the git history of:
-  - the content file itself (hugo/content/...),
+  - the content file itself (content/...),
   - its Jekyll-era path (source_path front matter), so history survives
     the migration,
   - every file in its `dependencies:` front matter (old repo paths), plus each
@@ -25,15 +25,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-CONTENT = REPO / "hugo" / "content"
-OUT = REPO / "hugo" / "data" / "gitinfo.json"
+REPO = Path(__file__).resolve().parents[1]
+CONTENT = REPO / "content"
+OUT = REPO / "data" / "gitinfo.json"
 
-# Old repo path -> post-migration counterpart.
+# Jekyll-era repo path -> post-migration counterpart.
 DEP_MAP = [
-    (re.compile(r"^_includes/study-fragments/(.+)\.html$"), r"hugo/content/fragments/\1.md"),
-    (re.compile(r"^_posts/(.+)$"), r"hugo/content/posts/\1"),
-    (re.compile(r"^assets/(.+)$"), r"hugo/static/assets/\1"),
+    (re.compile(r"^_includes/study-fragments/(.+)\.html$"), r"content/fragments/\1.md"),
+    (re.compile(r"^_posts/(.+)$"), r"content/posts/\1"),
+    (re.compile(r"^assets/(.+)$"), r"static/assets/\1"),
 ]
 
 # Commits that created or moved the hugo tree wholesale. They are

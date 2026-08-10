@@ -1,12 +1,6 @@
-_site
+public
+resources
+.hugo_build.lock
+data/gitinfo.json
 _drafts
-.sass-cache
-.jekyll-metadata
-.jekyll-cache
 **/.DS_Store
-hugo/public
-hugo/resources
-hugo/.hugo_build.lock
-hugo/data/gitinfo.json
-_site-ref
-hugo/public-ref
