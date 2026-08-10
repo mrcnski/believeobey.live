@@ -1,0 +1,33 @@
+{{- /* Port of _includes/verse-body.html. Expects a dict:
+     page, text, verse, version, url, literal, noscripture, noborder,
+     caption (pre-rendered HTML or ""). Text goes through RenderString, which
+     covers both the old replace_regex (**bold** -> <strong>) and smartify. */ -}}
+<div class="verse {{ if .noborder }}noborder {{ end }}{{ if .noscripture }}noscripture{{ end }}">
+  <p>
+    <i>
+      {{ .page.RenderString (dict "display" "inline") (.text | default "") }}
+    </i>
+  </p>
+  <p class="verse-verse">
+    ~
+    <a href="{{ partial "verse-url.html" (dict "url" .url "verse" .verse "version" .version) | safeURL }}">
+      {{ .verse }}
+
+      {{ with .version }}
+      ({{ . }})
+      {{ end }}
+
+      {{ if .literal }}
+      (literal)
+      {{ end }}
+    </a>
+  </p>
+</div>
+
+{{ with .caption }}
+<p class="caption">
+  {{ . }}
+</p>
+{{ else }}
+<div class="empty-caption"></div>
+{{ end }}

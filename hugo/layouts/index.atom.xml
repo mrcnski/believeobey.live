@@ -1,0 +1,20 @@
+{{- /* Atom feed at /feed.xml, replicating jekyll-feed's output: the ten most
+     recent posts (hidden included), full rendered content, summary from the
+     post description. Posts sort by filename descending, which reproduces
+     Jekyll's date-then-path ordering exactly (filenames start with the date).
+     The XML prolog and CDATA fences go through safeHTML so html/template
+     doesn't escape them. */ -}}
+{{- printf `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}<feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://gohugo.io/">Hugo</generator><link href="{{ absURL "feed.xml" }}" rel="self" type="application/atom+xml" /><link href="{{ site.BaseURL }}" rel="alternate" type="text/html" /><updated>{{ now.Format "2006-01-02T15:04:05-07:00" }}</updated><id>{{ absURL "feed.xml" }}</id><title type="html">{{ site.Title }}</title><subtitle>{{ site.Params.description | safeHTML }}</subtitle><author><name>{{ site.Params.author }}</name></author>
+{{- range first 10 (sort (where site.RegularPages "Section" "posts") "File.Path" "desc") -}}
+{{- $title := .RenderString (dict "display" "inline") .Title | plainify | htmlUnescape -}}
+<entry><title type="html">{{ $title | safeHTML }}</title><link href="{{ .Permalink }}" rel="alternate" type="text/html" title="{{ $title }}" /><published>{{ .Date.Format "2006-01-02T15:04:05-07:00" }}</published><updated>{{ .Date.Format "2006-01-02T15:04:05-07:00" }}</updated><id>{{ strings.TrimSuffix "/" .Permalink }}</id><content type="html" xml:base="{{ .Permalink }}">{{ printf "<![CDATA[" | safeHTML }}{{ .Content | chomp }}{{ printf "]]>" | safeHTML }}</content><author><name>{{ site.Params.author }}</name></author>
+{{- range (.Params.categories | default slice) -}}
+<category term="{{ . }}" />
+{{- end -}}
+<summary type="html">{{ printf "<![CDATA[" | safeHTML }}{{ .Description | safeHTML }}{{ printf "]]>" | safeHTML }}</summary>
+{{- with .Params.image -}}
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="{{ absURL . }}" />
+{{- end -}}
+</entry>
+{{- end -}}
+</feed>

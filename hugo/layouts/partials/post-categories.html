@@ -1,0 +1,11 @@
+{{ $cats := slice }}{{ range .Params.categories | default slice }}{{ $cats = $cats | append (dict "raw" . "low" (lower .)) }}{{ end }}
+{{ if gt (len $cats) 0 }}
+<div class="post-categories">
+  {{ range sort $cats "low" }}
+  <a class="category-link" href="/category/{{ urlize .low }}/" rel="category">
+    {{ .raw }}
+  </a>
+  {{ end }}
+
+</div>
+{{ end }}

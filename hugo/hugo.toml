@@ -1,0 +1,64 @@
+baseURL = "https://believeobey.live/"
+title = "Believe, Obey, Live"
+timeZone = "Etc/UTC"
+locale = "en"
+
+# The fragment tables are deliberately included inside HTML blocks; the
+# shortcodes render fine there (verified by the dual-build diff harness).
+ignoreLogs = ["warning-rendershortcodes-in-html"]
+
+# The /categories/ overview is a regular content page (content/categories.md),
+# so Hugo's own taxonomy-list kind is disabled; term pages stay on. The section
+# kind is disabled because Jekyll never had a /posts/ listing page.
+disableKinds = ["taxonomy", "section"]
+capitalizeListTitles = false
+pluralizeListTitles = false
+
+# Home page slug must stay empty so the Hyvor page-id matches Jekyll (posts set
+# an explicit slug in front matter; root pages deliberately don't).
+[permalinks]
+  posts = "/:slug/"
+  categories = "/category/:slug/"
+
+[taxonomies]
+  category = "categories"
+
+[params]
+  author = "Marcin S"
+  email = "marcin+believeobeylive@realemail.net"
+  description = "Welcome to Believe, Obey, Live. My understanding is that if you believe and obey, and endure to the end, you will live.\n"
+  short_url = "believeobey.live"
+  github_username = "mrcnski"
+  category_dir = "category"
+  copyright_year = 2026
+  repository = "mrcnski/believeobey.live"
+  updates = "https://github.com/mrcnski/believeobey.live/commits/master/"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Posts and study fragments contain raw HTML (tables, divs); kramdown
+      # passed it through, so goldmark must too.
+      unsafe = true
+    [markup.goldmark.parser]
+      [markup.goldmark.parser.attribute]
+        block = true
+        title = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 6
+
+# Atom feed at /feed.xml (replaces jekyll-feed; template layouts/index.atom.xml).
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "feed"
+  rel = "alternate"
+
+[outputs]
+  home = ["html", "atom"]
+  section = ["html"]
+  term = ["html"]
+  page = ["html"]

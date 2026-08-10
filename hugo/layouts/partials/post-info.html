@@ -1,0 +1,22 @@
+<div class="card">
+  {{ if .page.Params.image }}
+  <a href="{{ .page.RelPermalink }}">
+    <img src="/assets/img/{{ .page.Params.image }}" alt="{{ .page.Title }}" class="card-image">
+  </a>
+  {{ end }}
+
+  <div class="card-content">
+    <h3 class="card-title"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+
+    <p class="card-meta">
+      {{ partial "post-meta.html" .page }}
+    </p>
+
+    {{ partial "post-categories.html" .page }}
+
+    {{ if and .page.Description (eq .description 1) }}
+    <div class="card-description">{{ .page.Description }}</div>
+    <span class="card-read-more"><a href="{{ .page.RelPermalink }}">[&nbsp;Read&nbsp;more&nbsp;]</a></span>
+    {{ end }}
+  </div>
+</div>

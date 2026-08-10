@@ -1,0 +1,17 @@
+{{- /* Borderless verse for table cells (port of _includes/simple-verse.html). */ -}}
+{{- $caption := "" -}}
+{{- with trim .Inner "\n\t " -}}
+  {{- $caption = $.Page.RenderString (dict "display" "inline") . -}}
+{{- end -}}
+<div class="simple-verse-wrapper">
+  {{ partial "verse-body.html" (dict
+      "page" .Page
+      "noborder" true
+      "text" (.Get "text")
+      "verse" (.Get "verse")
+      "version" (.Get "version")
+      "url" (.Get "url")
+      "literal" (.Get "literal")
+      "noscripture" (.Get "noscripture")
+      "caption" $caption) }}
+</div>

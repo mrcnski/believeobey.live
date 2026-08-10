@@ -1,0 +1,9 @@
+{{- /* Inline another content file (study fragments), shortcodes rendered but
+     markdown left for the including page's render pass — same semantics as
+     Jekyll's include tag. Must be called in percent form so the fragment's
+     markdown sections are processed by the including page. */ -}}
+{{- with site.GetPage (.Get 0) -}}
+{{- .RenderShortcodes -}}
+{{- else -}}
+{{- errorf "include shortcode: page %q not found (%s)" (.Get 0) $.Position -}}
+{{- end -}}

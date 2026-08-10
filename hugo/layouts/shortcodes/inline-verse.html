@@ -1,0 +1,6 @@
+{{- /* Inline citation link (port of _includes/inline-verse.html). No trailing
+     newline: this renders mid-paragraph. text-before/text-after are
+     markdown-rendered for kramdown parity. */ -}}
+{{- $before := "" -}}{{- with .Get "text-before" }}{{ $before = $.Page.RenderString (dict "display" "inline") . }}{{ end -}}
+{{- $after := "" -}}{{- with .Get "text-after" }}{{ $after = $.Page.RenderString (dict "display" "inline") . }}{{ end -}}
+<span class="verse-verse">{{ $before }}<a href="{{ partial "verse-url.html" (dict "url" (.Get "url") "verse" (.Get "verse") "version" (.Get "version")) | safeURL }}">{{ replace (.Get "verse") " " "&nbsp;" | safeHTML }}</a>{{ $after }}</span>{{- "" -}}

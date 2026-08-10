@@ -1,0 +1,15 @@
+{{- /* Port of _includes/last-updated.html. Expects dict: page, gitinfo
+     (an entry from data/gitinfo.json: count, lastmod, commits). */ -}}
+<div class="disclosure last-updated">
+  <input class="disclosure-check" type="checkbox">
+  <label class="disclosure-label">Last Updated: <time datetime="{{ dateFormat "2006-01-02T15:04:05-07:00" .gitinfo.lastmod }}" itemprop="dateModified">{{ dateFormat "Jan 2, 2006" .gitinfo.lastmod }}</time></label>
+  <div class="disclosure-panel">
+    <ul class="commit-history">
+      {{ range .gitinfo.commits }}
+      <li>
+        <a href="https://github.com/mrcnski/believeobey.live/commit/{{ .sha }}">{{ dateFormat "Jan 2, 2006" .date }}</a> {{ .subject }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="post-filed">
+  <p class="post-meta">
+    {{ $cats := slice }}{{ range .Params.categories | default slice }}{{ $cats = $cats | append (dict "raw" . "low" (lower .)) }}{{ end }}{{ $sorted_categories := sort $cats "low" }}
+{{ range $i, $c := $sorted_categories }}
+<a class="category-link" href="/category/{{ $c.raw }}/" rel="category">
+  {{ $c.raw }}
+</a>
+<!-- {{ if ne $i (sub (len $sorted_categories) 1) }},{{ end }}{{ if eq $i (sub (len $sorted_categories) 1) }}.{{ end }} -->
+{{ end }}
+
+  </p>
+</div>

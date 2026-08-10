@@ -1,0 +1,4 @@
+{{- /* Port of _includes/concordance-hebrew.html. The text goes through the
+     markdown renderer because kramdown used to process it in page context
+     (italics like *adam*, curly quotes). */ -}}
+<a href="https://biblehub.com/hebrew/strongs_{{ .Get "number" }}.htm">{{ .Page.RenderString (dict "display" "inline") (.Get "text") }}</a>{{- "" -}}

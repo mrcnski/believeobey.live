@@ -1,0 +1,28 @@
+<footer class="site-footer">
+
+  <div class="wrapper-footer">
+    <div class="footer-col-wrapper">
+
+      <span class="footer-link">
+        <a href="/">home</a>
+      </span>
+      •
+      <span class="footer-link">
+        <a href="/about/">about</a>
+      </span>
+      •
+      <span class="footer-link">
+        <a href="https://github.com/mrcnski/believeobey.live/commits/master/">updates</a>
+      </span>
+      •
+      <span class="footer-link">
+        {{ partial "icon-email.html" (dict "email" site.Params.email "display" "contact") }}
+      </span>
+
+    </div>
+
+    <div class="copyright">
+      © {{ site.Params.copyright_year }} mrcnski
+    </div>
+  </div>
+</footer>

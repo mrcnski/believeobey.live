@@ -1,0 +1,16 @@
+{{- /* The studies card list used on the home page and /more/.
+     filter="home": posts that are neither hidden nor more.
+     filter="more": posts flagged more and not hidden.
+     Order matches Jekyll's site.posts (newest first). */ -}}
+{{- $filter := .Get "filter" | default "home" -}}
+{{- range sort (where site.RegularPages "Section" "posts") "File.Path" "desc" }}
+  {{- $show := false -}}
+  {{- if eq $filter "more" -}}
+    {{- $show = and .Params.more (not .Params.hidden) -}}
+  {{- else -}}
+    {{- $show = not (or .Params.hidden .Params.more) -}}
+  {{- end -}}
+  {{- if $show }}
+    {{ partial "post-info.html" (dict "page" .) }}
+  {{- end }}
+{{- end }}

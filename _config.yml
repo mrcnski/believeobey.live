@@ -62,6 +62,8 @@ exclude:
     - Gemfile.lock
     - Makefile
     - README.md
+    - CLAUDE.md
+    - hugo
 
 defaults:
   -

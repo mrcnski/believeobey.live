@@ -1,0 +1,22 @@
+{{- /* Port of _plugins/verse_url.rb: explicit url wins; Enoch/Thomas get their
+     dedicated sites; everything else goes to BibleGateway (default WEB).
+     The BibleGateway URL keeps the raw verse string (spaces unencoded), matching
+     the Jekyll output byte-for-byte — callers must emit it through safeURL. */ -}}
+{{- $u := .url -}}
+{{- if not $u -}}
+  {{- $parts := split (.verse | default "") " " -}}
+  {{- if ge (len $parts) 2 -}}
+    {{- $book := index $parts 0 -}}
+    {{- $numbers := strings.TrimPrefix (printf "%s " $book) .verse -}}
+    {{- $chapter := index (split $numbers ":") 0 -}}
+    {{- if eq $book "Enoch" -}}
+      {{- $u = printf "https://parallel.thebookofenoch.info/#%s" $chapter -}}
+    {{- else if eq $book "Thomas" -}}
+      {{- $u = printf "https://www.earlychristianwritings.com/thomas/gospelthomas%s.html" $chapter -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $u -}}
+    {{- $u = printf "https://www.biblegateway.com/passage/?search=%s&version=%s" .verse (.version | default "WEB") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $u -}}

@@ -1,0 +1,26 @@
+{{ define "main" -}}
+<article class="post">
+  <div class="archive">
+
+    <header class="page-header">
+      <h1 class="page-title">Archive</h1>
+    </header>
+
+    {{ .Content }}
+
+    {{ $posts := sort (where site.RegularPages "Section" "posts") "File.Path" "desc" }}
+    {{ $year := "" }}
+    {{ range $posts }}
+
+    {{ $new_year := .Date.Format "2006" }}
+    {{ if ne $new_year $year }}
+    {{ $year = $new_year }}
+    <h2 class="home-year">{{ $year }}</h2>
+    {{ end }}
+
+    {{ partial "post-info.html" (dict "page" .) }}
+    {{ end }}
+
+  </div>
+</article>
+{{ end }}

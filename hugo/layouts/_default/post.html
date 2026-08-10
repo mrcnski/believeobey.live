@@ -1,0 +1,40 @@
+{{ define "main" -}}
+<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="page-header">
+    <h1 class="post-title" itemprop="name headline">{{ .Title }}</h1>
+
+    <div class="post-header-container">
+      <p class="post-meta">
+        {{ partial "post-meta.html" . }}
+      </p>
+      {{ partial "post-categories.html" . }}
+    </div>
+    {{ $gi := index hugo.Data.gitinfo (string .File.Path) }}
+    {{ if and $gi (gt $gi.count 1) }}{{ partial "last-updated.html" (dict "page" . "gitinfo" $gi) }}{{ end }}
+
+    {{ if .Description }}
+    <p class="post-description" itemprop="description">{{ .Description }}</p>
+    {{ end }}
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    {{ .Content }}
+  </div>
+
+  <div class="post-footer">
+    {{ partial "post-footer.html" . }}
+  </div>
+
+  <h2 id="comments">Comments</h2>
+
+  <div class="comments">
+    {{ partial "comments.html" . }}
+  </div>
+
+</article>
+
+{{ partial "page-controls.html" . }}
+{{ if or .Params.toc (and $gi (gt $gi.count 1)) }}{{ partial "disclosure.html" . }}{{ end }}
+{{ partial "post-scripts.html" . }}
+{{ end }}

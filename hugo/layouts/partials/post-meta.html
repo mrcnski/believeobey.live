@@ -1,0 +1,8 @@
+<time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" itemprop="datePublished">
+
+  {{ .Date.Format "Jan 2, 2006" }}
+</time>
+•
+<a href="{{ .RelPermalink }}#comments">
+  <hyvor-talk-comment-count page-id="{{ .Slug }}"></hyvor-talk-comment-count>
+</a>

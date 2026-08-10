@@ -1,0 +1,28 @@
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{{ $t := .Title }}{{ if eq .Kind "404" }}{{ $t = "" }}{{ end }}<title>{{ if $t }}{{ $t }} | {{ site.Title }}{{ else }}{{ site.Title }}{{ end }}</title>
+
+
+{{ $css := resources.Get "scss/main.scss" | toCSS (dict "targetPath" "assets/main.css" "transpiler" "dartsass") }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<!-- <link rel="canonical" href="{{ .Permalink | strings.Replace "index.html" "" | strings.Replace "http://" "https://" }}"> -->
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/feed.xml">
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+<script src="/assets/js/jquery.js"></script>
+
+{{ if .Params.style }}
+<style>
+  {{ .Params.style | safeCSS }}
+</style>
+{{ end }}
+
+<!-- jekyll-seo-tag. Should be right before </head> -->
+{{ partial "seo.html" . }}
+
+</head>

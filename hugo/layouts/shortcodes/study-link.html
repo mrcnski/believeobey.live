@@ -1,0 +1,3 @@
+{{- /* Link to another study (port of _includes/study-link.html). Text is
+     markdown-rendered for kramdown parity (smart quotes). */ -}}
+<a href="{{ absURL (.Get "url") }}">{{ .Page.RenderString (dict "display" "inline") (.Get "text") }}</a>{{- "" -}}

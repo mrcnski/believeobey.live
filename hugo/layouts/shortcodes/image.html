@@ -1,0 +1,2 @@
+{{- /* Port of _includes/image.html. */ -}}
+<div class="img-wrapper {{ .Get "class" }}"><img src="/assets/img/{{ .Get "name" }}" class="center{{ if not (.Get "noborder") }} border{{ end }}" loading="lazy" alt="{{ .Get "alt" }}" {{ with .Get "width" }}width="{{ . }}px"{{ end }}/>{{ with .Get "caption" }}<span class="caption">{{ . | safeHTML }}</span>{{ else }}<div class="empty-caption"></div>{{ end }}</div>{{- "" -}}
