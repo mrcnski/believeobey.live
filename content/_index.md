@@ -28,7 +28,7 @@ source_path: index.md
   </div>
 </div>
 
-<br>
+<p></p>
 
 ## Studies
 
@@ -36,7 +36,8 @@ source_path: index.md
   {{< studies filter="home" >}}
 </div>
 
-<br>
+<p></p>
+<p></p>
 
 <script src="/assets/js/anchorize.js"></script>
 <script async src="https://talk.hyvor.com/embed/newsletter.js" type="module"></script>

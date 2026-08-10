@@ -17,7 +17,8 @@ I'm genuinely open to correction, and I would also remind readers that our only 
   {{< studies filter="more" >}}
 </div>
 
-<br>
+<p></p>
+<p></p>
 
 <script src="/assets/js/anchorize.js"></script>
 <script async src="https://talk.hyvor.com/embed/newsletter.js" type="module"></script>
