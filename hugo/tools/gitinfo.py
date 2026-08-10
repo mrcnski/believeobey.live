@@ -36,6 +36,13 @@ DEP_MAP = [
     (re.compile(r"^assets/(.+)$"), r"hugo/static/assets/\1"),
 ]
 
+# Commits that created or moved the hugo tree wholesale. They are
+# infrastructure, not content edits, and must not appear in every page's
+# update history (or bump every Last Updated to the migration date).
+SKIP_COMMITS = {
+    "b3bf861d2a0ba87ba4c8d3a99bd42a3d410eebb1",  # Site: port to Hugo
+}
+
 _history_cache = {}
 
 
@@ -54,6 +61,8 @@ def git_history(path):
         if not line.strip():
             continue
         sha, date, subject, ts = line.split("\x1f", 3)
+        if sha in SKIP_COMMITS:
+            continue
         entries.append({"sha": sha, "date": date, "subject": subject, "ts": int(ts)})
     _history_cache[path] = entries
     return entries
