@@ -211,12 +211,21 @@ Two things go out of Zion and Jerusalem: Torah, and the word of the Lord. This r
 
 ---
 
+Some more verses:
+
 {{< verse
 text="“For as the new heavens and the new earth, which I will make, shall remain before me,” says YHWH, “so your offspring and your name shall remain. It shall happen that from one new moon to another, and **from one Sabbath to another, all flesh will come to worship before me**,” says YHWH."
 verse="Isaiah 66:22-23"
 />}}
 
+{{< verse
+text="**My servant David will be king over them.** They all will have one shepherd. **They will also walk in my ordinances and observe my statutes, and do them.**"
+verse="Ezekiel 37:24"
+/>}}
+
 ---
+
+Are the feasts kept in the kingdom?
 
 {{< verse
 text="It will happen that everyone who is left of all the nations that came against Jerusalem will go up from year to year to worship the King, YHWH of Armies, and to keep the **feast of booths**. It will be that whoever of all the families of the earth doesn’t go up to Jerusalem to worship the King, YHWH of Armies, on them there will be no rain. If the family of Egypt doesn’t go up and doesn’t come, neither will it rain on them. This will be the plague with which YHWH will strike the nations that don’t go up to keep the **feast of booths**."
