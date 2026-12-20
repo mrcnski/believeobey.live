@@ -27,10 +27,13 @@ jobs:
       - name: Check links and generate report
         uses: lycheeverse/lychee-action@v2
         with:
+          # blueletterbible.org stalls requests from CI runners some weeks;
+          # the local `make test` still checks it.
           args: |
             --config "${{ github.workspace }}/lychee.toml"
             --root-dir "${{ github.workspace }}/public"
             --remap '^https://believeobey\.live/ file://${{ github.workspace }}/public/'
+            --exclude 'blueletterbible\.org'
             './**/*.html'
           output: ./lychee-report.md
           workingDirectory: ./public
