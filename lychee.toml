@@ -1,4 +1,20 @@
-# Link checker config (CI: .github/workflows/link-checker.yml).
+# Link checker config, shared by `make test` (pre-push hook) and CI
+# (.github/workflows/link-checker.yml). Install locally: brew install lychee
+
+# Check #anchors too (internal heading links). Directory links resolve to
+# their index.html, so /page/#heading checks the page's headings.
+include_fragments = "anchor-only"
+index_files = ["index.html"]
+
+# Hosts behind bot challenges that always fail automated checks
+# (dukhrana: 503 proof-of-work page; puritanboard: Cloudflare 403).
+exclude = [
+  "localhost",
+  "dukhrana\\.com",
+  "puritanboard\\.com",
+  # Its #verse anchors are built by JavaScript, so lychee never sees them.
+  "^https://parallel\\.thebookofenoch\\.info/#",
+]
 
 # Wait longer before retrying, so a rate-limited host can recover.
 retry_wait_time = 5

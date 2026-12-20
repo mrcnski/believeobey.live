@@ -11,7 +11,9 @@ build: ensure-hugo deepen-history ensure-dart-sass
 	PATH="$(HUGO_TOOLS_PATH):$$PATH" hugo --minify
 
 test: build
-	bundle exec htmlproofer ./public --swap-urls '^https?\://(www\.)?believeobey\.live:' --ignore-urls "/parallel.thebookofenoch.info/,/www.gnosis.org/,/puritanboard.com/"
+	lychee --config lychee.toml --root-dir "$(CURDIR)/public" \
+		--remap '^https://believeobey\.live/ file://$(CURDIR)/public/' \
+		'public/**/*.html'
 
 # The site needs hugo >= 0.146 extended (hugo.Data, build: front matter).
 hugo-check:

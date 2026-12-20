@@ -30,9 +30,7 @@ jobs:
           args: |
             --config "${{ github.workspace }}/lychee.toml"
             --root-dir "${{ github.workspace }}/public"
-            --exclude 'localhost'
-            --exclude 'dukhrana\.com'
-            --exclude 'puritanboard\.com'
+            --remap '^https://believeobey\.live/ file://${{ github.workspace }}/public/'
             './**/*.html'
           output: ./lychee-report.md
           workingDirectory: ./public
