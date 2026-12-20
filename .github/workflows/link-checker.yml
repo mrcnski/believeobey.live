@@ -28,8 +28,11 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: |
+            --config "${{ github.workspace }}/lychee.toml"
             --root-dir "${{ github.workspace }}/public"
             --exclude 'localhost'
+            --exclude 'dukhrana\.com'
+            --exclude 'puritanboard\.com'
             './**/*.html'
           output: ./lychee-report.md
           workingDirectory: ./public

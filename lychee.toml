@@ -1,0 +1,10 @@
+# Link checker config (CI: .github/workflows/link-checker.yml).
+
+# Wait longer before retrying, so a rate-limited host can recover.
+retry_wait_time = 5
+
+# The "Last Updated" histories link ~60 commits; GitHub answers 503 when
+# they're all fetched at once.
+[hosts."github.com"]
+concurrency = 1
+request_interval = "1s"
